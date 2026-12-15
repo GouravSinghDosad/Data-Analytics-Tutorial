@@ -4,22 +4,23 @@
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=26&duration=3000&pause=1000&color=2E8B57&center=true&vCenter=true&width=820&lines=Data+Analytics+Learning+Vault+%26+Lab;Mastering+Excel+%E2%80%A2+SQL+%E2%80%A2+Power+BI+%E2%80%A2+Tableau;From+Raw+Spreadsheets+to+Executive+Insights" alt="Typing SVG" />
 
 <p align="center">
-  <em>A hands-on, structured documentation repository tracking my journey into Data Analytics—featuring real datasets, formula cheat sheets, data cleaning pipelines, and business visualizations.</em>
+  <em>A hands-on, structured documentation repository tracking my journey into Data Analytics—featuring real datasets, formula & DAX cheat sheets, data cleaning pipelines, star-schema models, and business visualizations.</em>
 </p>
 
 <!-- Tech Stack & Status Badges -->
 <p align="center">
   <img src="https://img.shields.io/badge/Microsoft_Excel-217346?style=for-the-badge&logo=microsoft-excel&logoColor=white" alt="Excel" />
   <img src="https://img.shields.io/badge/Google_Sheets-34A853?style=for-the-badge&logo=google-sheets&logoColor=white" alt="Google Sheets" />
-  <img src="https://img.shields.io/badge/SQL-Loading...-00758F?style=for-the-badge&logo=mysql&logoColor=white" alt="SQL Upcoming" />
-  <img src="https://img.shields.io/badge/Power_BI-Loading...-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI Upcoming" />
+  <img src="https://img.shields.io/badge/SQL-Loading...-00758F?style=for-the-badge&logo=mysql&logoColor=white" alt="SQL" />
+  <img src="https://img.shields.io/badge/Power_BI-Active-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI Active" />
   <img src="https://img.shields.io/badge/Tableau-Loading...-E97627?style=for-the-badge&logo=tableau&logoColor=white" alt="Tableau Upcoming" />
 </p>
 
 <p align="center">
   <a href="#-learning-roadmap--live-progress">Roadmap</a> •
   <a href="#-excel-for-data-analysis-10-day-curriculum">Excel Curriculum</a> •
-  <a href="#-interactive-formula--chart-vault">Interactive Vault</a> •
+  <a href="#-power-bi--business-intelligence-active-module">Power BI Module</a> •
+  <a href="#-interactive-formula-dax--chart-vault">Interactive Vault</a> •
   <a href="#-end-to-end-data-cleaning-pipeline">Cleaning Workflow</a> •
   <a href="#-upcoming-modules">Upcoming Modules</a>
 </p>
@@ -30,13 +31,13 @@
 
 ## 🗺️ Learning Roadmap & Live Progress
 
-This repository serves as both my **personal technical knowledge base** and a **reproducible practice lab**. Every module includes cleaned workbooks, formula breakdowns, and visual storytelling exercises.
+This repository serves as both my **personal technical knowledge base** and a **reproducible practice lab**. Every module includes cleaned workbooks, formula/DAX breakdowns, data models, and visual storytelling exercises.
 
 | Module | Core Focus Areas | Status | Progress |
 | :--- | :--- | :---: | :--- |
 | **01. Excel & Spreadsheets** | Formulas, Logical Engines, Lookups, Regex, Stats, Cleaning, Pivot Tables, 12+ Charts | ✅ **Completed** | `██████████` **100%** |
 | **02. SQL for Data Analysis** | `SELECT`, `JOIN`s, `GROUP BY`, `CASE WHEN`, CTEs (`WITH`), Window Functions | ⏳ **Up Next** | `░░░░░░░░░░` **0%** |
-| **03. Power BI** | Power Query ETL, Star Schema Modeling, DAX Measures, Interactive KPI Dashboards | 🔒 **Planned** | `░░░░░░░░░░` **0%** |
+| **03. Power BI** | Power Query ETL, Star Schema Modeling, DAX Measures & Context, Slicers & Filters | 🔄 **In Progress** | `█████░░░░░` **50%** |
 | **04. Tableau** | Calculated Fields, Visual Storytelling, Parameters, Interactive Storyboards | 🔒 **Planned** | `░░░░░░░░░░` **0%** |
 
 ---
@@ -45,7 +46,7 @@ This repository serves as both my **personal technical knowledge base** and a **
 
 Click on any module below to expand the exact concepts, functions, and workflows covered in my practice files.
 
-<details open>
+<details>
 <summary><b>🟢 Days 1–2: Spreadsheet Foundations & Data Hygiene</b></summary>
 <br>
 
@@ -143,10 +144,59 @@ Mastered **12+ business chart types**, matching each visual to the exact analyti
 
 ---
 
-## 🧪 Interactive Formula & Chart Vault
+## 📈 Power BI & Business Intelligence (Active Module)
+
+Click below to explore the core BI architecture, data modeling, and DAX concepts currently documented in this vault.
+
+<details open>
+<summary><b>🟡 Part 1: Power BI Ecosystem, BI Architecture & End-to-End Workflow</b></summary>
+<br>
+
+- **Power BI Ecosystem:**
+  - **Power BI Desktop:** Authoring environment for data ingestion, Power Query transformations, semantic data modeling, and report building.
+  - **Power BI Service (`app.powerbi.com`):** Cloud workspace for publishing reports, building executive dashboards, configuring scheduled refreshes, and sharing.
+  - **On-Premises Data Gateway & Mobile:** Secure bridge between local databases/files and the cloud service, plus mobile-optimized report views.
+- **Data & System Foundations:**
+  - **Data Varieties:** Handling **Structured** (SQL tables, CSVs), **Semi-Structured** (JSON, XML), and **Unstructured** data sources.
+  - **OLTP vs. OLAP vs. BI:** Understanding operational transactional systems (**OLTP**) vs. analytical warehouses (**OLAP**) vs. decision-ready **Business Intelligence** layers—and applying the **70/30 Rule** (70% data preparation & modeling, 30% visualization).
+- **5-Stage BI Lifecycle:** `Connect to Data` → `Transform & Clean (Power Query ETL)` → `Model & Define DAX Logic` → `Build Interactive Reports` → `Publish & Share Dashboards`.
+
+</details>
+
+<details open>
+<summary><b>🟡 Part 2: Semantic Data Modeling & Star Schema Design</b></summary>
+<br>
+
+- **Semantic Model Structure:** Organizing tables into central **Fact Tables** (transactional events & numeric measures like `Sales`, `Quantity`, `Profit`) surrounded by descriptive **Dimension Tables** (`Dim_Customer`, `Dim_Product`, `Dim_Date`, `Dim_Geography`).
+- **Schema Comparison:**
+  - **Star Schema (Best Practice):** Denormalized dimension tables directly connected to a central fact table via clean `1-to-Many (1:*)` single-direction relationships—delivering faster DAX queries and simpler filter propagation.
+  - **Snowflake & Relational Schemas:** Recognizing normalized multi-hop chains and flattening them in Power Query for optimal BI performance.
+- **Workspace Views & Data Hygiene:** Navigating **Report View**, **Table View**, and **Model View**, enforcing accurate **Data Types** (`Whole Number`, `Decimal`, `Currency`, `Date`, `Text`), and configuring default **Summarization** & **Format** properties.
+
+</details>
+
+<details open>
+<summary><b>🟡 Part 3: DAX Fundamentals & Interactive Filtering</b></summary>
+<br>
+
+- **Explicit Measures vs. Calculated Columns:**
+  - **Explicit Measures (`SUM`, `DIVIDE`, `CALCULATE`, `COUNTROWS`):** Evaluated dynamically at query time based on user selections, consuming zero extra RAM/file size.
+  - **Calculated Columns:** Evaluated row-by-row during data refresh and stored in memory—reserved strictly for slicing, categorizing, or static row attributes.
+- **Evaluation Contexts:**
+  - **Filter Context:** The active subset of data created by visuals, slicers, and filter panes before a measure calculates.
+  - **Row Context:** Iteration over individual rows (native to calculated columns and iterator functions like `SUMX`).
+- **Slicers & Filter Hierarchy:**
+  - Designing on-canvas **Slicers** (List, Dropdown, Between/Date Range, Tile) with **Sync Slicers** across report pages.
+  - Managing **Visual-level**, **Page-level**, and **Report-level Filters** (`Basic`, `Advanced`, and `Top N` filtering).
+
+</details>
+
+---
+
+## 🧪 Interactive Formula, DAX & Chart Vault
 
 <details>
-<summary><b>⚡ Click to Expand: Copy-Paste Formula Cheat Sheet</b></summary>
+<summary><b>⚡ Click to Expand: Excel Formula Cheat Sheet</b></summary>
 <br>
 
 | Use Case | Formula Pattern | Real Example from Lab |
@@ -158,6 +208,20 @@ Mastered **12+ business chart types**, matching each visual to the exact analyti
 | **Regex Non-Digit Strip** | `=REGEXREPLACE(text, "[^0-9]", "")` | `=REGEXREPLACE("ID: 98-76-54", "[^0-9]", "")` → `"987654"` |
 | **Zero-Division Guard** | `=IFERROR(numerator / denominator, fallback)` | `=IFERROR(L2/K2, "NA")` |
 | **90th Percentile** | `=PERCENTILE.INC(array, k)` | `=PERCENTILE.INC(E2:E10, 0.9)` |
+
+</details>
+
+<details>
+<summary><b>🧮 Click to Expand: Power BI DAX & Modeling Cheat Sheet</b></summary>
+<br>
+
+| Concept / Pattern | DAX Expression / Rule | Why It Matters |
+| :--- | :--- | :--- |
+| **Core Aggregation Measure** | `Total Sales = SUM(Fact_Sales[SalesAmount])` | Explicit measure reusable across visuals and compound KPIs. |
+| **Safe Division (Zero Guard)** | `Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)` | Prevents `Infinity` / `NaN` errors when denominator is zero or blank. |
+| **Row-by-Row Iterator** | `Total Revenue = SUMX(Fact_Sales, Fact_Sales[Qty] * Fact_Sales[UnitPrice])` | Evaluates line-item math in row context before summing, avoiding extra columns. |
+| **Context Override (`CALCULATE`)** | `West Region Sales = CALCULATE([Total Sales], Dim_Region[Region] = "West")` | Modifies the active filter context for targeted KPI comparisons. |
+| **Schema Relationship Rule** | `Dim_Table (1) ──▶ (*) Fact_Table` | Single-direction filtering from lookup dimensions down to transactional facts. |
 
 </details>
 
@@ -196,7 +260,7 @@ flowchart LR
 
 ---
 
-## 📁 Suggested Repository Structure
+## 📁 Repository Structure
 
 ```text
 ├── 📂 01-Excel-For-Data-Analysis/
@@ -208,18 +272,18 @@ flowchart LR
 │   ├── 📄 Day-08-Statistical-Functions.xlsx
 │   ├── 📄 Day-09-Data-Cleaning-And-Validation.xlsx
 │   └── 📄 Day-10-Business-Charts-Portfolio.xlsx
-├── 📂 02-SQL-For-Data-Analysis/          # ⏳ Coming Soon (MySQL / XAMPP Lab)
-├── 📂 03-Power-BI-Dashboards/            # 🔒 Planned
+├── 📂 02-SQL-For-Data-Analysis/          # ⏳ Up Next (MySQL / Relational Lab)
+├── 📂 03-Power-BI-Dashboards/            # 🔄 Active (Semantic Models, DAX & PBIX Labs)
 ├── 📂 04-Tableau-Visualizations/         # 🔒 Planned
 └── 📄 README.md
 ```
 
 ---
 
-## 🚀 Upcoming Modules
+## 🚀 Upcoming Milestones
 
+- [ ] **Power BI Advanced Analytics:** Time-intelligence DAX (`TOTALYTD`, `SAMEPERIODLASTYEAR`), bookmarks, drill-through pages, and publishing to Power BI Service.
 - [ ] **SQL for Data Analysis:** Relational database design, complex `JOIN`s, `GROUP BY` + `HAVING`, Common Table Expressions (`CTEs`), and Window Functions (`ROW_NUMBER`, `RANK`, `LAG`/`LEAD`).
-- [ ] **Power BI:** Automated ETL pipelines with Power Query, Star Schema data modeling, DAX time-intelligence measures, and executive KPI dashboards.
 - [ ] **Tableau:** Interactive visual analytics, calculated fields, level-of-detail (LOD) expressions, and data storytelling dashboards.
 
 ---
@@ -227,11 +291,3 @@ flowchart LR
 <div align="center">
   <sub>Built with consistency, curiosity, and clean data. ⭐️ Star this repository to follow the journey from Spreadsheets to Full-Stack Data Analytics!</sub>
 </div>
-```
-
-### What Makes This README Stand Out
-* **Interactive Collapsible Sections (`<details>`):** Keeps the page clean and scannable while packing in all 10 days of your notes, formulas, and chart rules without overwhelming visitors.
-* **Visual Data Cleaning Flowchart (Mermaid.js):** GitHub natively renders the `mermaid` diagram showing your exact Day 9 8-step cleaning workflow (`LOWER` → Regex → `PROPER(TRIM)` → `SPLIT` → `IFERROR`).
-* **Live Progress & Tech Badges:** Highlights your completed Excel milestone alongside clear status indicators for **SQL**, **Power BI**, and **Tableau**.
-
-Would you like me to adjust any file names in the repository tree or add your LinkedIn/portfolio links to the header?
