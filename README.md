@@ -37,7 +37,7 @@ This repository serves as both my **personal technical knowledge base** and a **
 | :--- | :--- | :---: | :--- |
 | **01. Excel & Spreadsheets** | Formulas, Logical Engines, Lookups, Regex, Stats, Cleaning, Pivot Tables, 12+ Charts | ✅ **Completed** | `██████████` **100%** |
 | **02. SQL for Data Analysis** | `SELECT`, `JOIN`s, `GROUP BY`, `CASE WHEN`, CTEs (`WITH`), Window Functions | ⏳ **Up Next** | `░░░░░░░░░░` **0%** |
-| **03. Power BI** | Fundamentals, OLTP/OLAP, Star Schema, Power Query ETL, DAX Measures, Filters & Slicers | 🔄 **In Progress** | `█████░░░░░` **50%** |
+| **03. Power BI** | Fundamentals, OLTP/OLAP, Star Schema, Power Query ETL, DAX Measures, Filters & Slicers | 🔄 **In Progress** | `██████░░░░` **60%** |
 | **04. Tableau** | Calculated Fields, Visual Storytelling, Parameters, Interactive Storyboards | 🔒 **Planned** | `░░░░░░░░░░` **0%** |
 
 ---
