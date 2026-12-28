@@ -22,7 +22,7 @@
   <a href="#-power-bi--business-intelligence-active-module">Power BI Module</a> •
   <a href="#-interactive-formula-dax--chart-vault">Interactive Vault</a> •
   <a href="#-end-to-end-data-cleaning-pipeline">Cleaning Workflow</a> •
-  <a href="#-upcoming-modules">Upcoming Modules</a>
+  <a href="#-upcoming-milestones">Upcoming Milestones</a>
 </p>
 
 </div>
@@ -31,13 +31,13 @@
 
 ## 🗺️ Learning Roadmap & Live Progress
 
-This repository serves as both my **personal technical knowledge base** and a **reproducible practice lab**. Every module includes cleaned workbooks, formula/DAX breakdowns, data models, and visual storytelling exercises.
+This repository serves as both my **personal technical knowledge base** and a **reproducible practice lab**. Every module includes cleaned workbooks, formula/DAX breakdowns, data models, interview prep, and visual storytelling exercises.
 
 | Module | Core Focus Areas | Status | Progress |
 | :--- | :--- | :---: | :--- |
 | **01. Excel & Spreadsheets** | Formulas, Logical Engines, Lookups, Regex, Stats, Cleaning, Pivot Tables, 12+ Charts | ✅ **Completed** | `██████████` **100%** |
 | **02. SQL for Data Analysis** | `SELECT`, `JOIN`s, `GROUP BY`, `CASE WHEN`, CTEs (`WITH`), Window Functions | ⏳ **Up Next** | `░░░░░░░░░░` **0%** |
-| **03. Power BI** | Power Query ETL, Star Schema Modeling, DAX Measures & Context, Slicers & Filters | 🔄 **In Progress** | `█████░░░░░` **50%** |
+| **03. Power BI** | Fundamentals, OLTP/OLAP, Star Schema, Power Query ETL, DAX Measures, Filters & Slicers | 🔄 **In Progress** | `█████░░░░░` **50%** |
 | **04. Tableau** | Calculated Fields, Visual Storytelling, Parameters, Interactive Storyboards | 🔒 **Planned** | `░░░░░░░░░░` **0%** |
 
 ---
@@ -146,48 +146,71 @@ Mastered **12+ business chart types**, matching each visual to the exact analyti
 
 ## 📈 Power BI & Business Intelligence (Active Module)
 
-Click below to explore the core BI architecture, data modeling, and DAX concepts currently documented in this vault.
+Click below to explore the core BI architecture, data modeling, ingestion workflows, DAX fundamentals, and interview prep from **Class 1** and **Class 2**.
 
 <details open>
-<summary><b>🟡 Part 1: Power BI Ecosystem, BI Architecture & End-to-End Workflow</b></summary>
+<summary><b>🟡 Class 1: Power BI Fundamentals, Data Classification & Modeling</b></summary>
 <br>
 
-- **Power BI Ecosystem:**
-  - **Power BI Desktop:** Authoring environment for data ingestion, Power Query transformations, semantic data modeling, and report building.
-  - **Power BI Service (`app.powerbi.com`):** Cloud workspace for publishing reports, building executive dashboards, configuring scheduled refreshes, and sharing.
-  - **On-Premises Data Gateway & Mobile:** Secure bridge between local databases/files and the cloud service, plus mobile-optimized report views.
-- **Data & System Foundations:**
-  - **Data Varieties:** Handling **Structured** (SQL tables, CSVs), **Semi-Structured** (JSON, XML), and **Unstructured** data sources.
-  - **OLTP vs. OLAP vs. BI:** Understanding operational transactional systems (**OLTP**) vs. analytical warehouses (**OLAP**) vs. decision-ready **Business Intelligence** layers—and applying the **70/30 Rule** (70% data preparation & modeling, 30% visualization).
-- **5-Stage BI Lifecycle:** `Connect to Data` → `Transform & Clean (Power Query ETL)` → `Model & Define DAX Logic` → `Build Interactive Reports` → `Publish & Share Dashboards`.
+- **What is Power BI?** Microsoft's Business Intelligence (BI) and visualization platform that connects to raw sources, cleans and shapes messy data, builds semantic models, calculates DAX metrics, and publishes interactive reports and dashboards.
+- **4-Step Power BI Workflow:**
+  1. **Connect (Extract):** Pull data from Excel, CSV, SQL Server/MySQL, cloud storage, or Web/APIs.
+  2. **Transform / Clean (Power Query):** Deduplicate, handle `NULL`s, split columns, fix data types, merge/append tables.
+  3. **Model & Calculate (Semantic Model + DAX):** Define relationships (Star Schema) and author DAX measures/columns.
+  4. **Visualize & Share:** Build charts, KPI cards, maps, and slicers, then publish to Power BI Service.
+- **Why Power BI Over Excel & SQL?**
+  - **VertiPaq in-memory columnar compression** handles millions of rows smoothly without freezing.
+  - **Single source of truth** combining databases, CSVs, and spreadsheets via keys (`customer_id`, Date).
+  - **Automated ETL** via Power Query (record steps once, replay on refresh) and live sharing with **Row-Level Security (RLS)**.
+- **Power BI Ecosystem (4 Hubs):**
+  - **Power BI Desktop:** Free Windows authoring tool for Power Query, modeling, DAX, and report design.
+  - **Power BI Service (`app.powerbi.com`):** Cloud collaboration hub for publishing, dashboards, permissions, RLS, and scheduled refreshes.
+  - **Power BI Gateway:** Secure bridge connecting cloud Power BI Service to on-premises databases/files.
+  - **Power BI Mobile:** iOS/Android apps for viewing live reports and KPI alerts.
+- **Data Fundamentals & Classification:**
+  - **Data vs. Information:** Raw numbers/events (`₹500`, `₹1,200`) vs. processed context answering a business question (*"North region sales grew 18% this month"*).
+  - **Qualitative (Categorical):** *Nominal* (no order: City, Payment Mode) vs. *Ordinal* (ranked order: Poor < Average < Good < Excellent).
+  - **Quantitative (Numerical):** *Discrete* (countable whole numbers: orders, cart items) vs. *Continuous* (measurable decimals: `order_amount`, delivery time).
+  - **Formats:** **Structured** (SQL tables, Excel, CSV), **Semi-Structured** (JSON, XML, logs), and **Unstructured** (emails, PDFs, reviews, media).
+- **OLTP vs. OLAP vs. BI Flow:** `Raw Sources` → `OLTP (Transactional)` → `OLAP (Analytical Warehouse)` → `ETL/ELT (Power Query)` → `Power BI` → `Insights & Decisions`.
+- **The 70/30 Rule of Data Analytics:** **~70%** Data Preparation & Engineering (extraction, cleaning, Star Schema modeling, sanity checks) vs. **~30%** Analysis, Insights & Storytelling.
+- **Data Schemas:**
+  - **Relational Schema (OLTP):** Normalized web of 1:1, 1:N, M:N tables—ideal for fast writes, complex for BI.
+  - **Snowflake Schema:** Dimensions split into sub-dimensions—saves storage, adds chained joins (often flattened in Power Query).
+  - **Star Schema (Golden Rule):** Central **Fact table** (`1:N`, single-direction) linked to flat **Dimension tables**—fastest VertiPaq compression and simplest DAX.
 
 </details>
 
 <details open>
-<summary><b>🟡 Part 2: Semantic Data Modeling & Star Schema Design</b></summary>
+<summary><b>🟡 Class 2: Data Ingestion, Dates, Measures, Filters & Slicers</b></summary>
 <br>
 
-- **Semantic Model Structure:** Organizing tables into central **Fact Tables** (transactional events & numeric measures like `Sales`, `Quantity`, `Profit`) surrounded by descriptive **Dimension Tables** (`Dim_Customer`, `Dim_Product`, `Dim_Date`, `Dim_Geography`).
-- **Schema Comparison:**
-  - **Star Schema (Best Practice):** Denormalized dimension tables directly connected to a central fact table via clean `1-to-Many (1:*)` single-direction relationships—delivering faster DAX queries and simpler filter propagation.
-  - **Snowflake & Relational Schemas:** Recognizing normalized multi-hop chains and flattening them in Power Query for optimal BI performance.
-- **Workspace Views & Data Hygiene:** Navigating **Report View**, **Table View**, and **Model View**, enforcing accurate **Data Types** (`Whole Number`, `Decimal`, `Currency`, `Date`, `Text`), and configuring default **Summarization** & **Format** properties.
+- **Datasets & GitHub Web Connector:** Connecting directly to raw datasets hosted on GitHub using Power BI's Web connector (`Get Data > Web`) and following the basic **Load & Transform** workflow in Power Query.
+- **Date Field vs. Date Hierarchy:** Understanding raw continuous date fields vs. automatic/custom date hierarchies (`Year > Quarter > Month > Day`) for drill-downs and trend visuals.
+- **Implicit vs. Explicit Measures:**
+  - **Implicit Measures:** Quick drag-and-drop aggregations generated automatically by Power BI (`Sum`, `Average`, `Count`)—limited reusability.
+  - **Explicit Measures:** Reusable DAX formulas authored intentionally (`Total Sales = SUM(...)`, `DIVIDE(...)`) that respect dynamic filter context and power compound KPIs.
+- **Filter Scopes & Slicers:**
+  - **Visual-level**, **Page-level**, and **Report-level Filters** for granular report control.
+  - Interactive on-canvas **Slicers** for user-driven cross-filtering and exploration.
 
 </details>
 
-<details open>
-<summary><b>🟡 Part 3: DAX Fundamentals & Interactive Filtering</b></summary>
+<details>
+<summary><b>🎯 Click to Expand: Power BI Interview Q&A Bank (Class 1 & Class 2)</b></summary>
 <br>
 
-- **Explicit Measures vs. Calculated Columns:**
-  - **Explicit Measures (`SUM`, `DIVIDE`, `CALCULATE`, `COUNTROWS`):** Evaluated dynamically at query time based on user selections, consuming zero extra RAM/file size.
-  - **Calculated Columns:** Evaluated row-by-row during data refresh and stored in memory—reserved strictly for slicing, categorizing, or static row attributes.
-- **Evaluation Contexts:**
-  - **Filter Context:** The active subset of data created by visuals, slicers, and filter panes before a measure calculates.
-  - **Row Context:** Iteration over individual rows (native to calculated columns and iterator functions like `SUMX`).
-- **Slicers & Filter Hierarchy:**
-  - Designing on-canvas **Slicers** (List, Dropdown, Between/Date Range, Tile) with **Sync Slicers** across report pages.
-  - Managing **Visual-level**, **Page-level**, and **Report-level Filters** (`Basic`, `Advanced`, and `Top N` filtering).
+- **Class 1 Key Questions:**
+  - *What is Power BI? (One-liner)*: "Power BI connects to different data sources, transforms and models the data, and converts it into interactive reports and dashboards that help businesses make data-driven decisions."
+  - **Excel vs. SQL vs. Power BI** — When to use each based on volume, automation, and interactivity.
+  - **OLTP vs. OLAP vs. BI** — Transactional writes vs. analytical reads vs. visual decision-making.
+  - **Star Schema vs. Snowflake Schema** — Why flat dimensions and `1:*` single-direction filtering win in Power BI.
+  - **The 70/30 Rule** — Why data cleaning & modeling take the majority of analytics effort.
+- **Class 2 Key Questions:**
+  - Connecting and transforming web/GitHub raw datasets in Power Query.
+  - Raw **Date Field** vs. **Date Hierarchy** behavior in charts.
+  - **Implicit vs. Explicit Measures** — Why explicit DAX measures are best practice for enterprise models.
+  - **Filter Propagation & Scopes** — Visual vs. Page vs. Report filters and interactive Slicers.
 
 </details>
 
@@ -212,16 +235,23 @@ Click below to explore the core BI architecture, data modeling, and DAX concepts
 </details>
 
 <details>
-<summary><b>🧮 Click to Expand: Power BI DAX & Modeling Cheat Sheet</b></summary>
+<summary><b>🧮 Click to Expand: Power BI DAX & Tool Comparison Cheat Sheet</b></summary>
 <br>
 
-| Concept / Pattern | DAX Expression / Rule | Why It Matters |
+| Feature / Concept | Excel / Google Sheets | SQL (MySQL / PostgreSQL) | Power BI |
+| :--- | :--- | :--- | :--- |
+| **Primary Strength** | Ad-hoc math, quick tables, small–medium data | Storing, querying, joining large relational tables | Multi-source modeling, automated ETL, dashboards |
+| **Data Volume** | Best under ~100k–500k rows | Millions to billions of rows | Millions of rows via VertiPaq compression |
+| **Automation** | Manual updates (unless scripted) | Scheduled queries / views | One-click or scheduled automatic refresh |
+| **Interactivity** | Basic filters & Pivot slicers | Command-line / grid output only | Cross-filtering visuals, drill-downs, KPI alerts |
+
+| DAX Pattern | Expression / Rule | Why It Matters |
 | :--- | :--- | :--- |
-| **Core Aggregation Measure** | `Total Sales = SUM(Fact_Sales[SalesAmount])` | Explicit measure reusable across visuals and compound KPIs. |
-| **Safe Division (Zero Guard)** | `Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)` | Prevents `Infinity` / `NaN` errors when denominator is zero or blank. |
-| **Row-by-Row Iterator** | `Total Revenue = SUMX(Fact_Sales, Fact_Sales[Qty] * Fact_Sales[UnitPrice])` | Evaluates line-item math in row context before summing, avoiding extra columns. |
-| **Context Override (`CALCULATE`)** | `West Region Sales = CALCULATE([Total Sales], Dim_Region[Region] = "West")` | Modifies the active filter context for targeted KPI comparisons. |
-| **Schema Relationship Rule** | `Dim_Table (1) ──▶ (*) Fact_Table` | Single-direction filtering from lookup dimensions down to transactional facts. |
+| **Explicit Measure** | `Total Sales = SUM(Fact_Sales[SalesAmount])` | Reusable across visuals and compound KPIs. |
+| **Safe Division** | `Profit Margin % = DIVIDE([Total Profit], [Total Sales], 0)` | Prevents `Infinity` / `NaN` errors when denominator is zero. |
+| **Row-by-Row Iterator** | `Total Revenue = SUMX(Fact_Sales, Fact_Sales[Qty] * Fact_Sales[UnitPrice])` | Evaluates line-item math in row context before summing. |
+| **Context Override** | `West Region Sales = CALCULATE([Total Sales], Dim_Region[Region] = "West")` | Modifies active filter context for targeted comparisons. |
+| **Schema Rule** | `Dim_Table (1) ──▶ (*) Fact_Table` | Single-direction filtering from dimensions to facts. |
 
 </details>
 
@@ -256,38 +286,3 @@ flowchart LR
     F --> G["6. Impute Blanks<br/>Replace with 'NA'"]
     G --> H["7. Safe Margin Calc<br/>=IFERROR(L2/K2, 'NA')"]
     H --> I[8. Currency & % Polish]
-```
-
----
-
-## 📁 Repository Structure
-
-```text
-├── 📂 01-Excel-For-Data-Analysis/
-│   ├── 📄 Day-01-02-Foundations-And-Formatting.xlsx
-│   ├── 📄 Day-03-04-Core-And-MultiCriteria-Formulas.xlsx
-│   ├── 📄 Day-05-Pivot-Tables-And-Slicers.xlsx
-│   ├── 📄 Day-06-Logical-Functions-And-IFERROR.xlsx
-│   ├── 📄 Day-07-INDEX-MATCH-And-Regex.xlsx
-│   ├── 📄 Day-08-Statistical-Functions.xlsx
-│   ├── 📄 Day-09-Data-Cleaning-And-Validation.xlsx
-│   └── 📄 Day-10-Business-Charts-Portfolio.xlsx
-├── 📂 02-SQL-For-Data-Analysis/          # ⏳ Up Next (MySQL / Relational Lab)
-├── 📂 03-Power-BI-Dashboards/            # 🔄 Active (Semantic Models, DAX & PBIX Labs)
-├── 📂 04-Tableau-Visualizations/         # 🔒 Planned
-└── 📄 README.md
-```
-
----
-
-## 🚀 Upcoming Milestones
-
-- [ ] **Power BI Advanced Analytics:** Time-intelligence DAX (`TOTALYTD`, `SAMEPERIODLASTYEAR`), bookmarks, drill-through pages, and publishing to Power BI Service.
-- [ ] **SQL for Data Analysis:** Relational database design, complex `JOIN`s, `GROUP BY` + `HAVING`, Common Table Expressions (`CTEs`), and Window Functions (`ROW_NUMBER`, `RANK`, `LAG`/`LEAD`).
-- [ ] **Tableau:** Interactive visual analytics, calculated fields, level-of-detail (LOD) expressions, and data storytelling dashboards.
-
----
-
-<div align="center">
-  <sub>Built with consistency, curiosity, and clean data. ⭐️ Star this repository to follow the journey from Spreadsheets to Full-Stack Data Analytics!</sub>
-</div>
